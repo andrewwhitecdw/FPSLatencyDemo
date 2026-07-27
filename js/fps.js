@@ -839,7 +839,7 @@ THREE.FirstPersonControls = function ( camera, scene, jumpHeight = config.player
       // Collision test (only with non-targets at less than the collision distance)
       if(intersects.length > 0 && !targets.includes(intersects[0].object) && intersects[0].distance <= config.player.collisionDistance) {
         // Collision occurred, stop motion in this direction
-        const collisionNormal = intersects[0].face.normal.applyEuler(yawObject.rotation);   // Compute the collision normal (in player space)
+        const collisionNormal = intersects[0].face.normal.clone().applyEuler(yawObject.rotation);   // Compute the collision normal (in player space)
         velocity.sub(collisionNormal.multiplyScalar(collisionNormal.dot(velocity)));        // Subtract the component of the (player space) velocity along the collision normal
       }
     }
@@ -921,6 +921,7 @@ if ( havePointerLock ) {
       if (fpsControls.enabled) rawInputState.enable(false);
       fpsControls.enabled = false;
       // Click handler for pointer lock
+      instructions.removeEventListener( 'click', plClickListener, false);
       instructions.addEventListener( 'click', plClickListener, false);
       instructions.style.display = '-webkit-box';
       faqDiv.style.visibility = 'visible';
